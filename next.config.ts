@@ -1,7 +1,6 @@
-import type { NextConfig } from "next";
 
-const nextConfig: NextConfig = {
-  /* config options here */
+const nextConfig = {
+  allowedDevOrigins: ["192.168.18.8"], // your LAN IP from earlier
 };
 
 export default nextConfig;
