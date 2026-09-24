@@ -18,17 +18,33 @@ export default async function ArticlePage({
   if (!article) return notFound();
 
   return (
-    <main className="page-container py-10 md:py-16">
-      <BackButton />
-      <div className="mt-8 max-w-2xl mx-auto">
-        <div className="relative w-full aspect-video overflow-hidden mb-6">
-          <Image src={article.thumbnail} alt={article.title} fill className="object-cover" />
+    <main className="page-container py-12 md:py-[72px]">
+      <div className="border-b border-border pb-6">
+        <BackButton />
+      </div>
+
+      <div className="mt-10 max-w-[680px] mx-auto">
+        <p className="section-label mb-4">{article.date}</p>
+
+        <h1 className="text-[28px] md:text-[40px] font-semibold leading-[1.2] tracking-[-0.03em] mb-6">
+          {article.title}
+        </h1>
+
+        <div className="relative w-full aspect-video overflow-hidden rounded-lg bg-muted mb-8">
+          <Image
+            src={article.thumbnail}
+            alt={article.title}
+            fill
+            sizes="(min-width: 768px) 680px, calc(100vw - 48px)"
+            priority
+            className="object-cover"
+          />
         </div>
-        <p className="text-xs text-muted-foreground mb-2">{article.date}</p>
-        <h1 className="text-2xl md:text-3xl font-medium mb-6">{article.title}</h1>
-        <div className="whitespace-pre-line text-foreground/90 leading-relaxed">
+
+        <div className="whitespace-pre-line text-[17px] leading-[1.75] text-foreground/90">
           {article.content}
         </div>
+        
       </div>
     </main>
   );

@@ -3,32 +3,37 @@ import Image from "next/image";
 import { Badge } from "@/components/ui/badge";
 import { Project } from "@/types/content";
 
-export function ProjectCard({ project }: { project: Project }) {
+export function ProjectCard({
+  project,
+  priority = false,
+}: {
+  project: Project;
+  priority?: boolean;
+}) {
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex h-full flex-col overflow-hidden border bg-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-md md:flex-row"
+      className="group flex flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5"
     >
-      <div className="relative aspect-video w-full shrink-0 overflow-hidden md:aspect-auto md:h-52 md:w-80">
+      <div className="relative h-44 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
         <Image
           src={project.thumbnail}
           alt={project.title}
           fill
-          className="object-cover transition-transform duration-500 group-hover:scale-105"
+          sizes="(min-width: 768px) 320px, calc(100vw - 48px)"
+          priority={priority}
+          className="object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
       </div>
 
-      <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 md:gap-3 p-4 md:p-6">
-        <span className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-          Project
-        </span>
+      <div className="flex min-w-0 flex-1 flex-col justify-center gap-2 md:gap-2.5 p-3 md:p-4">
+        <span className="section-label">Project</span>
 
-        <h3 className="text-base font-semibold leading-snug tracking-tight transition-colors group-hover:text-foreground md:text-xl">
-          {project.title}
-        </h3>
+        <h3 className="line-clamp-1 md:line-clamp-2 text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] transition-colors group-hover:text-foreground">
+  {project.title}
+</h3>
 
-        <p className="text-sm leading-relaxed text-muted-foreground md:max-w-2xl">
+        <p className="line-clamp-2 text-[15px] leading-[1.6] text-muted-foreground">
           {project.description}
         </p>
 
@@ -37,18 +42,16 @@ export function ProjectCard({ project }: { project: Project }) {
             <Badge
               key={tech}
               variant="outline"
-              className="text-xs font-normal text-muted-foreground border-border"
+              className="rounded-full border-border px-3 text-xs font-normal text-muted-foreground"
             >
               {tech}
             </Badge>
           ))}
         </div>
 
-        <div className="flex items-center gap-1 text-sm font-medium text-accent transition-colors">
+        <div className="flex w-fit items-center gap-1 border-b border-foreground pb-0.5 text-sm font-medium text-foreground transition-opacity duration-150 group-hover:opacity-60">
           Click to know finding
-          <span className="transition-transform duration-300 group-hover:translate-x-1">
-            →
-          </span>
+          <span>→</span>
         </div>
       </div>
     </Link>

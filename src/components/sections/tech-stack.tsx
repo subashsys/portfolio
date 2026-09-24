@@ -6,6 +6,7 @@ import {
   siZod,
   siPrisma,
   siPostgresql,
+  siMongodb,
   siRedis
 } from "simple-icons/icons";
 
@@ -22,13 +23,13 @@ function Icon({
       className={
         inactive
           ? "opacity-30 grayscale"
-          : "opacity-90 hover:opacity-100 transition-opacity"
+          : "opacity-70 hover:opacity-100 transition-opacity duration-150"
       }
     >
       <svg
         role="img"
         viewBox="0 0 24 24"
-        className="w-5 h-5 md:w-6 md:h-6 fill-foreground"
+        className="w-[22px] h-[22px] fill-foreground"
       >
         <path d={icon.path} />
       </svg>
@@ -37,11 +38,11 @@ function Icon({
 }
 
 const activeStack = [siReact, siNextdotjs, siExpress, siNodedotjs, 
-  siZod, siPrisma,siPostgresql ,siRedis];
+  siZod, siPrisma,siPostgresql,siMongodb ,siRedis];
 
 export function TechStack() {
   return (
-    <div className="flex items-center gap-4 md:gap-5 mt-2 flex-wrap">
+    <div className="flex items-center gap-5 flex-wrap">
       {activeStack.map((icon) => (
         <Icon key={icon.title} icon={icon} />
       ))}

@@ -1,6 +1,6 @@
 
 const nextConfig = {
-  allowedDevOrigins: ["192.168.18.8"], // your LAN IP from earlier
+  allowedDevOrigins: ["192.168.18.8"], 
 };
 
 export default nextConfig;

@@ -29,24 +29,24 @@ const links = [
 
 export function ConnectSection() {
   return (
-    <section className="page-container py-16 md:py-24 border-t border-border">
-      <h2 className="text-xl md:text-3xl font-bold mb-3">
+    <section className="page-container py-16 md:py-20 text-center">
+      <h2 className="text-[24px] md:text-[32px] font-semibold leading-[1.6] tracking-[-0.02em] mb-3.5">
         Let&apos;s Connect
       </h2>
 
-      <p className="text-sm md:text-base text-muted-foreground mb-8 max-w-md">
+      <p className="text-[16px] leading-[1.6] text-muted-foreground mb-9 max-w-[520px] mx-auto">
         Feel free to reach out — happy to talk about projects, ideas, or
         opportunities.
       </p>
 
-      <div className="flex flex-col sm:flex-row gap-3 sm:gap-4">
+      <div className="flex flex-col sm:flex-row gap-3.5 sm:gap-3.5 justify-center">
         {links.map(({ label, href, icon }) => (
           <a
             key={label}
             href={href}
             target={label !== "Email" ? "_blank" : undefined}
             rel={label !== "Email" ? "noopener noreferrer" : undefined}
-            className="group flex items-center justify-center gap-2 border border-border px-5 py-3 text-sm font-medium transition-colors hover:border-accent hover:text-accent"
+            className="group flex items-center justify-center gap-2 border border-border rounded-full px-[22px] py-2.5 text-sm transition-colors duration-150 hover:bg-foreground hover:text-background hover:border-foreground"
           >
             {icon}
             {label}
