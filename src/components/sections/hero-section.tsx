@@ -3,34 +3,35 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 export function HeroSection() {
   return (
-    <section className="page-container border-b border-border pt-10 pb-[60px] md:pt-10 md:pb-[90px]">
-      <div className="flex justify-end mb-8 md:mb-12">
-        <ThemeToggle />
-      </div>
+   
+<section className="page-container border-b border-border pt-12 pb-[80px] md:pt-14 md:pb-[110px]">
+ <div className="flex flex-col md:ml-20">
+  <h1 className="display-heading text-[38px] md:text-[58px] lg:text-[64px] max-w-[1100px]">
+    Hi, I’m <span className="text-muted-foreground">Subash Ghimire</span>
+  </h1>
 
-      <div className="flex flex-col md:ml-30">
-        <h1 className="display-heading text-[30px] md:text-[46px] max-w-[800px] md:justify-center">
-          Its me{" "}
-          <span className="text-muted-foreground">Subash Ghimire</span>
-        </h1>
+  <div className="max-w-[780px]">
+    <p className="mt-8 text-[19px] leading-[1.7] md:text-[21px]">
+      I build full-stack applications with Next.js, Node and Express,
+      backed by PostgreSQL, MongoDB and Redis.
+    </p>
 
-        <div className="flex flex-col">
-          <p className="text-[17px] leading-[1.6] mt-7 max-w-[560px]">
-            I build full-stack JavaScript applications — Next.js on the frontend,
-            with Node, Express and Next.js on the backend, using Prisma, MongoDB
-            and PostgreSQL for data, Redis for caching, and Cloudflare
-            for infrastructure and delivery.
-          </p>
-          <p className="text-[15px] leading-[1.6] text-muted-foreground mt-3.5 max-w-[520px]">
-            But I care less about shipping code and more about the systems and
-            architecture that hold it together.
-          </p>
-        </div>
+    <p className="mt-4 text-[17px] leading-[1.7] text-muted-foreground md:text-[18px]">
+      Shipping code is only half of it. I want to understand the systems
+      and architecture that hold it together.
+    </p>
 
-        <div className="mt-10">
-          <TechStack />
-        </div>
-      </div>
-    </section>
+    <p className="mt-4 text-sm text-muted-foreground">
+      Currently exploring: RAG, agentic AI and AWS infrastructure.
+    </p>
+  </div>
+
+
+  <div className="mt-12">
+    <TechStack />
+  </div>
+</div>
+</section>
+
   );
 }

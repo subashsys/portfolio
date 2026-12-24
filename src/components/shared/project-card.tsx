@@ -13,7 +13,7 @@ export function ProjectCard({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className="group flex flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5"
+      className=" h-full group flex flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5"
     >
       <div className="relative h-44 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
         <Image
