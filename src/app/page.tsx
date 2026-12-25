@@ -7,8 +7,8 @@ export default function Home() {
   return (
     <main>
       <HeroSection />
-      <ArticlesSection />
       <ProjectsSection />
+      <ArticlesSection />
       <ConnectSection />
     </main>
   );

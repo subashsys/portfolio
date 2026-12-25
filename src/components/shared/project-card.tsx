@@ -13,9 +13,9 @@ export function ProjectCard({
   return (
     <Link
       href={`/projects/${project.slug}`}
-      className=" h-full group flex flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5"
+      className=" mb-10 h-full group flex flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5"
     >
-      <div className="relative h-44 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
+      <div className="relative h-50 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
         <Image
           src={project.thumbnail}
           alt={project.title}
@@ -30,8 +30,8 @@ export function ProjectCard({
         <span className="section-label">Project</span>
 
         <h3 className="line-clamp-1 md:line-clamp-2 text-[20px] font-semibold leading-[1.3] tracking-[-0.02em] transition-colors group-hover:text-foreground">
-  {project.title}
-</h3>
+          {project.title}
+        </h3>
 
         <p className="line-clamp-2 text-[15px] leading-[1.6] text-muted-foreground">
           {project.description}

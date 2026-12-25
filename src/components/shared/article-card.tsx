@@ -14,7 +14,7 @@ export function ArticleCard({
     <Link
       href={`/articles/${article.slug}`}
 className="group flex h-full flex-col overflow-hidden bg-background transition-colors md:flex-row md:items-center md:gap-5 mb-10"    >
-<div className="relative h-44 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
+<div className="relative h-52 w-full shrink-0 overflow-hidden bg-muted md:aspect-video md:h-auto md:w-80">
   <Image
     src={article.thumbnail}
     alt={article.title}

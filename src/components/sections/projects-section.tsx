@@ -5,7 +5,7 @@ import { ScrollRail } from "@/components/shared/scroll-rail";
 export function ProjectsSection() {
   return (
     <section className="page-container py-12 md:py-16">
-      <h2 className="text-xl md:text-3xl font-bold mb-5 md:mb-8">Projects</h2>
+      <h2 className="text-3xl md:text-5xl font-bold mb-5 md:mb-8">Projects</h2>
       <ScrollRail>
         {projects.map((project, index) => (
           <ProjectCard key={project.slug} project={project} priority={index === 0} />

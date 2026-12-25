@@ -8,7 +8,7 @@ export function ScrollRail({ children }: { children: React.ReactNode }) {
         scroll
       </p>
 
-      <div className="scroll-rail h-150 md:h-[450px] overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth">
+      <div className="scroll-rail h-203 md:h-[450px] overflow-y-auto overflow-x-hidden snap-y snap-mandatory scroll-smooth">
   {React.Children.map(children, (child, i) => (
     <div
       className={`snap-start md:h-[225px] ${

@@ -1,37 +1,81 @@
+
 import { TechStack } from "./tech-stack";
 import { ThemeToggle } from "@/components/theme-toggle";
 
 export function HeroSection() {
   return (
-   
-<section className="page-container border-b border-border pt-12 pb-[80px] md:pt-14 md:pb-[110px]">
- <div className="flex flex-col md:ml-20">
-  <h1 className="display-heading text-[38px] md:text-[58px] lg:text-[64px] max-w-[1100px]">
-    Hi, I’m <span className="text-muted-foreground">Subash Ghimire</span>
-  </h1>
+    <section className="page-container relative overflow-hidden border-b border-border">
+      <div className="relative py-10 md:py-16 lg:py-10">
 
-  <div className="max-w-[780px]">
-    <p className="mt-8 text-[19px] leading-[1.7] md:text-[21px]">
-      I build full-stack applications with Next.js, Node and Express,
-      backed by PostgreSQL, MongoDB and Redis.
-    </p>
+        {/* Top bar */}
+        <div className="flex items-center justify-end">
+          <ThemeToggle />
+        </div>
 
-    <p className="mt-4 text-[17px] leading-[1.7] text-muted-foreground md:text-[18px]">
-      Shipping code is only half of it. I want to understand the systems
-      and architecture that hold it together.
-    </p>
+        {/* Main content */}
+        <div className="mt-12 max-w-5xl md:mt-16">
+          <h1 className="display-heading text-5xl leading-[1.08] tracking-tight md:text-7xl lg:text-8xl">
+            Hi, I am
+            <br />
+            <span className="text-muted-foreground">
+              Subash Ghimire.
+            </span>
+          </h1>
 
-    <p className="mt-4 text-sm text-muted-foreground">
-      Currently exploring: RAG, agentic AI and AWS infrastructure.
-    </p>
-  </div>
+          <div className="mt-10 max-w-2xl">
+  <p className="text-xl leading-relaxed md:text-2xl">
+    Full-stack developer building{" "}
+    <span className="relative inline-block font-semibold text-foreground">
+      full stack
+      <svg
+        className="absolute -bottom-0 left-0 h-[7px] w-full"
+        viewBox="0 0 120 7"
+        fill="none"
+        preserveAspectRatio="none"
+      >
+        <path
+          d="M2 6 C25 1, 42 2, 62 4 S96 6, 118 2"
+          stroke="#39FF14"
+          strokeWidth="2"
+          strokeLinecap="round"
+        />
+      </svg>
+    </span>{" "}
+    applications and exploring the architecture behind great software.
+  </p>
 
-
-  <div className="mt-12">
-    <TechStack />
-  </div>
+  <p className="mt-5 text-base leading-8 text-muted-foreground md:text-lg">
+    I work with Typescript, Next.js, Node.js, Express, PostgreSQL, Prisma, 
+    MongoDB and Redis. Beyond shipping features, I am
+    interested in understanding how systems work,
+    scale and evolve.
+  </p>
 </div>
-</section>
 
+          {/* Current focus */}
+          <div className="mt-8 flex flex-wrap items-center gap-1">
+            <span className="mr-1 text-sm text-muted-foreground">
+              Currently exploring:
+            </span>
+
+            {["RAG", "Agentic AI", "AWS Infrastructure"].map(
+              (item) => (
+                <span
+                  key={item}
+                  className="rounded-full border border-border px-2 py-1.5 text-xs font-medium"
+                >
+                  {item}
+                </span>
+              )
+            )}
+          </div>
+
+          {/* Tech stack */}
+          <div className="mt-16 border-t border-border pt-8">
+            <TechStack />
+          </div>
+        </div>
+      </div>
+    </section>
   );
 }
